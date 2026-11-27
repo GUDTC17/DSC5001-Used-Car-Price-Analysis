@@ -1,0 +1,4 @@
+example,record_id,brand_model,model_year,mileage,price_actual,price_pred,base_price_USD,sum_shap_log
+Low-priced,514,BMW_Z4 2.5i Roadster,2005,138000.0,9950.0,5118.48779296875,29839.28533372235,-1.7628045082092285
+Median-priced,299,Tesla_Model 3 Standard Range Plus,2021,21600.0,31000.0,36205.01953125,29839.28533372235,0.19336208701133728
+High-priced,1392,Mercedes-Benz_Metris Base,2019,10500.0,79500.0,50883.2578125,29839.28533372235,0.5336980819702148

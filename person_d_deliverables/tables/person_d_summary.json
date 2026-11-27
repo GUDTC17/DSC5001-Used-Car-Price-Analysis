@@ -1,0 +1,57 @@
+{
+  "reproduction": {
+    "n_train": 3205,
+    "n_test": 803,
+    "R2_log": 0.9048678894783826,
+    "RMSE_log": 0.25756904018478094,
+    "MAE_log": 0.17984525327826617,
+    "MedAPE_pct": 13.185342261904761,
+    "Within_20pct": 69.48941469489415,
+    "R2_price": 0.3693941831588745,
+    "RMSE_price_USD": 62457.21684481306,
+    "published_reference": {
+      "R2_log": 0.904,
+      "RMSE_log": 0.259,
+      "MedAPE_pct": 12.8,
+      "Within_20pct": 67.4,
+      "R2_price": 0.39,
+      "RMSE_price_USD": 61500.0
+    }
+  },
+  "shap": {
+    "base_value_log": 10.303614616394043,
+    "base_value_USD": 29839.28533372235,
+    "additivity_error": 2.384185791015625e-05,
+    "aggregation_error": 3.5762786865234375e-07,
+    "n_transformed_features": 87,
+    "top5": [
+      [
+        "mileage",
+        0.26821383833885193
+      ],
+      [
+        "car_age_proxy",
+        0.23337304592132568
+      ],
+      [
+        "horsepower",
+        0.16556835174560547
+      ],
+      [
+        "brand_model",
+        0.0953192263841629
+      ],
+      [
+        "engine_displacement_l",
+        0.08622407913208008
+      ]
+    ],
+    "accident_mean_shap_reported": -0.029380667954683304,
+    "accident_mean_shap_none": 0.009441489353775978
+  },
+  "versions": {
+    "shap": "0.49.1",
+    "xgboost": "2.1.3",
+    "sklearn_seed": 42
+  }
+}

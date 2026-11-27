@@ -1,0 +1,28 @@
+﻿variable,type,meaning,treatment_or_caution
+record_id,integer,Stable row identifier,Do not use as predictor
+brand,categorical,Vehicle manufacturer,"Trimmed; Land Rover, Alfa Romeo and Aston Martin rejoined from brand + model"
+model,categorical,Vehicle model/trim,High cardinality
+model_year,integer,Vehicle model year,Validated from 1900 to 2024
+mileage,numeric,Accumulated mileage in miles,Parsed from original milage text
+fuel_type,categorical,Fuel type,Electric recovered from engine text; remaining missing/dash/unsupported mapped to Unknown
+fuel_inferred_from_engine,binary,1 if fuel_type was recovered as Electric from engine text,Audit flag; not a predictor
+engine,text,Original engine description,Retained for audit and parsing
+transmission,categorical/text,Transmission description,Retained after trimming
+ext_col,categorical,Exterior colour,Missing/dash mapped to Unknown
+int_col,categorical,Interior colour,Missing/dash mapped to Unknown
+accident,categorical,Reported accident status,Missing mapped to Unknown
+clean_title,categorical,Clean-title status,"Missing mapped to Unknown, not No"
+price,numeric,Advertised listing price in USD,Prediction target
+has_reported_accident,binary,Reported accident indicator,Unknown left missing before train-only imputation
+has_clean_title,binary,"1 if the listing states a clean title, 0 if not stated","Source never says No; 0 means not stated, not salvage"
+car_age_proxy,numeric,2024 minus model year,Approximation because listing date is absent
+miles_per_year,numeric,"Mileage divided by max(age, 1)",Derived feature
+log_mileage,numeric,Natural log of 1 plus mileage,Reduces right skew
+log_price,numeric,Natural log of 1 plus price,"Alternative target, never a predictor of price"
+brand_model,categorical,Brand and model combined,Use for grouped validation; encode inside folds
+horsepower,numeric,Horsepower parsed from engine text,May be missing
+engine_displacement_l,numeric,Engine displacement in litres,0 for electric cars; may be missing
+cylinders,numeric,Cylinder count parsed from engine text (V/I/H/W layouts),0 for electric cars; may be missing
+forced_induction,binary,Turbo/supercharger mentioned,Regex-derived
+analysis_included,boolean,Recommended modeling inclusion,False only for documented exclusions
+modeling_exclusion_reason,text,Reason for exclusion,Blank when included

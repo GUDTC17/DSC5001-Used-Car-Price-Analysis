@@ -1,0 +1,121 @@
+[
+  {
+    "code": "D01_shap_summary_transformed",
+    "file": "figures_d/D01_shap_summary_transformed.png",
+    "title": "D01  SHAP summary (model feature space)",
+    "note": "Standard TreeSHAP dot summary for the 20 strongest encoded columns. Colour is the feature value (red = high). One-hot levels and missing indicators appear individually here; D02-D11 aggregate them back to the 16 business variables.",
+    "group": "SHAP"
+  },
+  {
+    "code": "D02_shap_beeswarm_business",
+    "file": "figures_d/D02_shap_beeswarm_business.png",
+    "title": "D02  SHAP beeswarm (business features)",
+    "note": "Every dot is one test car. Low mileage / low age / high horsepower sit on the positive side; the reverse on the negative side. Width of the cloud shows how much the feature matters across the fleet.",
+    "group": "SHAP"
+  },
+  {
+    "code": "D03_shap_global_importance",
+    "file": "figures_d/D03_shap_global_importance.png",
+    "title": "D03  Global SHAP importance",
+    "note": "Mean absolute SHAP value per feature, averaged over 803 test cars. This is the SHAP analogue of the permutation-importance table in Person C's report.",
+    "group": "SHAP"
+  },
+  {
+    "code": "D04_shap_dependence_age",
+    "file": "figures_d/D04_shap_dependence_age.png",
+    "title": "D04  SHAP dependence: car age",
+    "note": "Each dot is a test car. The red line is the average SHAP value within age bins. Colour by mileage reveals the age x mileage overlap: older cars also tend to have more miles, so the two features share explanatory credit.",
+    "group": "SHAP"
+  },
+  {
+    "code": "D05_shap_dependence_mileage",
+    "file": "figures_d/D05_shap_dependence_mileage.png",
+    "title": "D05  SHAP dependence: mileage",
+    "note": "Mileage is the single strongest driver. Its SHAP contribution turns negative quickly and flattens at high mileage - the same diminishing-returns pattern as the partial-dependence curves in Person B and C. Colour by car age.",
+    "group": "SHAP"
+  },
+  {
+    "code": "D06_shap_dependence_horsepower",
+    "file": "figures_d/D06_shap_dependence_horsepower.png",
+    "title": "D06  SHAP dependence: horsepower",
+    "note": "Power raises predicted price, but the spread at any given HP is wide because brand, model and age still dominate. Colour by engine displacement.",
+    "group": "SHAP"
+  },
+  {
+    "code": "D07_shap_dependence_accident",
+    "file": "figures_d/D07_shap_dependence_accident.png",
+    "title": "D07  Accident flag SHAP distribution",
+    "note": "The accident indicator barely moves individual predictions. Its SHAP values cluster near zero, which explains the near-zero permutation importance despite a stable negative average effect.",
+    "group": "SHAP"
+  },
+  {
+    "code": "D08_shap_waterfall_three_cars",
+    "file": "figures_d/D08_shap_waterfall_three_cars.png",
+    "title": "D08  Local SHAP waterfall (three cars)",
+    "note": "Each bar is the SHAP contribution of one business feature, starting from the model's average log-price. Blue raises the price, red lowers it. Three test cars near the 10th, 50th and 90th price percentiles.",
+    "group": "SHAP"
+  },
+  {
+    "code": "D09_shap_heatmap_price_spectrum",
+    "file": "figures_d/D09_shap_heatmap_price_spectrum.png",
+    "title": "D09  SHAP heatmap across the price spectrum",
+    "note": "Rows are features ranked by global importance; columns are cars from cheap to expensive. The black line is the predicted price.",
+    "group": "SHAP"
+  },
+  {
+    "code": "D10_shap_vs_permutation",
+    "file": "figures_d/D10_shap_vs_permutation.png",
+    "title": "D10  SHAP vs permutation importance",
+    "note": "A cross-check that the new SHAP results reproduce Person C's independent permutation ranking, so the two parts of the project tell one story.",
+    "group": "SHAP"
+  },
+  {
+    "code": "D11_shap_interaction_heatmap",
+    "file": "figures_d/D11_shap_interaction_heatmap.png",
+    "title": "D11  SHAP interaction heatmap",
+    "note": "Where two features share credit. The strongest off-diagonal pairs are the correlated age / mileage / miles-per-year block.",
+    "group": "SHAP"
+  },
+  {
+    "code": "D12_ice_age_mileage",
+    "file": "figures_d/D12_ice_age_mileage.png",
+    "title": "D12  ICE curves for age and mileage",
+    "note": "Each grey line forces one feature to the grid value for a single car, with all other fields held at their observed values; miles/year moves with the feature. The spread of grey lines shows effect heterogeneity hidden by the average curve.",
+    "group": "Other explanation charts"
+  },
+  {
+    "code": "D13_ale_age_mileage",
+    "file": "figures_d/D13_ale_age_mileage.png",
+    "title": "D13  ALE vs PDP for age and mileage",
+    "note": "ALE averages prediction changes only WITHIN local quantile bins, so it never evaluates a 1-year-old car with 200,000 miles. Both curves are re-centred at their lowest value; differences show how much PDP is shaped by unrealistic rows.",
+    "group": "Other explanation charts"
+  },
+  {
+    "code": "D14_pdp_interaction_age_mileage",
+    "file": "figures_d/D14_pdp_interaction_age_mileage.png",
+    "title": "D14  Two-way PDP: age x mileage",
+    "note": "A joint partial-dependence surface. It shows interaction, but also inherits the PDP caveat - parts of the grid contain almost no real cars.",
+    "group": "Other explanation charts"
+  },
+  {
+    "code": "D15_ols_coefficient_forest",
+    "file": "figures_d/D15_ols_coefficient_forest.png",
+    "title": "D15  OLS coefficient forest plot",
+    "note": "The classical explanation layer: signed effects with confidence intervals, including the project's headline accident estimate.",
+    "group": "Other explanation charts"
+  },
+  {
+    "code": "D16_residual_diagnostics",
+    "file": "figures_d/D16_residual_diagnostics.png",
+    "title": "D16  Residual and calibration diagnostics",
+    "note": "All panels use the 803 held-out listings. Error dispersion varies with the price level (largest at both ends), which is why Person C reports conformal price ranges rather than a single number.",
+    "group": "Other explanation charts"
+  },
+  {
+    "code": "D17_importance_consensus",
+    "file": "figures_d/D17_importance_consensus.png",
+    "title": "D17  Importance-ranking consensus",
+    "note": "A compact cross-model check: age, mileage and horsepower lead under every explanation method, while brand_model matters mainly to the tree pipeline.",
+    "group": "Other explanation charts"
+  }
+]

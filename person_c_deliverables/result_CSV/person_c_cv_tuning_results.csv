@@ -1,0 +1,6 @@
+model,cv_RMSE_log,cv_RMSE_log_sd,cv_R2_log,best_params,seconds
+XGBoost,0.2752488809219458,0.012727006544393113,0.894186923217692,"{'colsample_bytree': 0.5656, 'learning_rate': 0.0223, 'max_depth': 6, 'min_child_weight': 1.2502, 'n_estimators': 820, 'reg_alpha': 0.2074, 'reg_lambda': 0.2866, 'subsample': 0.6022}",181.9
+LightGBM,0.2783194141633728,0.009771683285969576,0.8919962877838111,"{'colsample_bytree': 0.4586, 'learning_rate': 0.0638, 'min_child_samples': 11, 'n_estimators': 808, 'num_leaves': 15, 'reg_lambda': 0.12, 'subsample': 0.9637, 'subsample_freq': 1}",798.0
+RandomForest,0.3081947053460966,0.011295387770606733,0.8676857421658415,"{'max_depth': 20, 'max_features': 0.7899, 'min_samples_leaf': 1}",92.6
+ElasticNet_CV,0.36193663262617237,0.002901402457964779,0.8181267405973862,,4.7
+OLS_baseline,0.3635036442307303,0.002840698341239521,0.8164979026936582,,5.5
